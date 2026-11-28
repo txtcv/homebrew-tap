@@ -1,31 +1,26 @@
 # txtcv Homebrew tap
 
-Installs the Go CLI from [txtcv/txtcv](https://github.com/txtcv/txtcv).
+Installs the Go CLI from [txtcv/txtcv].
 
-Until the Go CLI has a tagged release, the formula builds the current `main`
-branch from source. Homebrew installs Go as a build dependency.
+Homebrew builds txtcv from source and installs Go as a build dependency.
 
-## Install
+## 🍺 Install
+
+```sh
+brew install txtcv/tap/txtcv
+```
+
+Use `brew update && brew upgrade txtcv/tap/txtcv` for later releases. In a Brewfile, use
+`tap "txtcv/tap"` and `brew "txtcv"`.
+
+To follow `main`:
 
 ```sh
 brew install --HEAD txtcv/tap/txtcv
-```
-
-Update to the latest commit:
-
-```sh
-brew update
 brew upgrade --fetch-HEAD txtcv/tap/txtcv
 ```
 
-Or, in a `brew bundle` `Brewfile`:
-
-```ruby
-tap "txtcv/tap"
-brew "txtcv", args: ["HEAD"]
-```
-
-## Try it
+## 💼 Try it
 
 ```sh
 mkdir my-cv
@@ -35,13 +30,15 @@ txtcv validate
 txtcv serve
 ```
 
-Open http://localhost:9090 to preview the CV and save a PDF using your browser's
-Print dialog. See the [CLI documentation](https://github.com/txtcv/txtcv#readme)
-for more details.
+Open http://localhost:9090 to preview the CV and save a PDF using your browser's Print
+dialog. See the [CLI documentation] for more details.
 
 ## Maintaining the tap
 
-CI builds and tests the HEAD formula on the latest Linux and Apple Silicon macOS runners.
-HEAD installations build from source; the tap does not publish bottles for them.
-Once the Go CLI has a tagged release, add its source archive URL and SHA-256
-checksum to the formula to enable installation without `--HEAD`.
+After publishing a stable GitHub Release, txtcv CI opens a PR in this tap pinning the
+tagged source archive and its SHA-256. CI builds and tests the stable and HEAD
+installations on Linux and macOS. Merge the formula PR to publish the Homebrew update.
+Prereleases are available from GitHub Releases.
+
+[txtcv/txtcv]: https://github.com/txtcv/txtcv
+[CLI documentation]: https://github.com/txtcv/txtcv#readme

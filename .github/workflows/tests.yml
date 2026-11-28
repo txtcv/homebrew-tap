@@ -34,3 +34,11 @@ jobs:
 
       - name: Test the installed CLI
         run: brew test txtcv/tap/txtcv
+
+      - name: Build and test the stable release when available
+        run: |
+          if grep -q '^  url ' Formula/txtcv.rb; then
+            brew uninstall txtcv/tap/txtcv
+            brew install txtcv/tap/txtcv
+            brew test txtcv/tap/txtcv
+          fi

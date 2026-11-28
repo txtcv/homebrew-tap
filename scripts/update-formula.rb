@@ -23,6 +23,6 @@ current = match[:version]
 exit if current && Gem::Version.new(current) > Gem::Version.new(tag.delete_prefix("v"))
 
 checksum = Digest::SHA256.file(archive).hexdigest
-stable = %(  url "#{archive_url}/#{tag}.tar.gz"\n) +
-         %(  sha256 "#{checksum}"\n)
+stable = %Q(  url "#{archive_url}/#{tag}.tar.gz"\n) +
+         %Q(  sha256 "#{checksum}"\n)
 File.write(path, formula.sub(source) { match[:homepage] + stable })

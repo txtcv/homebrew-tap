@@ -1,6 +1,8 @@
 class Txtcv < Formula
   desc "Plaintext CV builder for software developers"
   homepage "https://github.com/txtcv/txtcv"
+  url "https://github.com/txtcv/txtcv/archive/refs/tags/v0.1.0.tar.gz"
+  sha256 "cdb9c7501cbd057e379021053c991e548f855e6b2b931d3becf1d9c7ed558fb5"
   head "https://github.com/txtcv/txtcv.git", branch: "main"
 
   depends_on "go" => :build
